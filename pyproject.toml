@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flagos-device-context"
+version = "0.4.0"
+description = "FlagOS 设备上下文与多流 Stream 统一运行时原型（跨厂商可移植的设备执行上下文层）"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{ name = "Kistich (hliu553)" }]
+keywords = ["flagos", "device-context", "stream", "multi-stream", "portability", "ascend", "kunlun", "cambricon", "ppu"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# 核心包**只用标准库**（import runtime 不需要 torch）；各后端按需 import 对应厂商插件。
+dependencies = []
+
+[project.optional-dependencies]
+# 需要跑设备侧动作（创建流/事件、两腿、服务化）时装它；版本下限按已验收实例的最低 torch 定。
+torch = ["torch>=2.7"]
+
+[project.urls]
+# 正文与证据在协作仓；本仓只放可安装的交付物（公告「dev-1.0 留指针」）
+"协作仓看板" = "https://github.com/FlagRT/runtime-team/blob/dev-1.0/dev/device-context/README.md"
+"状态看板" = "https://github.com/FlagRT/runtime-team/blob/dev-1.0/dev/device-context/STATUS.md"
+
+[tool.setuptools.packages.find]
+include = ["runtime*"]
+
+[tool.setuptools.package-data]
+# 包内不携带任何历史产物 JSON（验收证据放协作仓 probes/），此处置空以显式表达该约定
+"*" = []
