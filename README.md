@@ -6,12 +6,12 @@
 | 项 | 值 |
 |---|---|
 | 分包名 / 导入名 | `flagos-device-context` / **`runtime`**（导入路径与既有用法一致，搬迁不改） |
-| 组件版本（发布轴） | 最新发布 **v0.4.0**（`runtime.__component_version__`）；⚠️ `main` 已含未发布改动（见下），待发 **v0.5.0** |
+| 组件版本（发布轴） | 最新发布 **v0.4.0**（`runtime-v0.4.0`）；`main` 版本号已推进为 **v0.5.0（待发布，tag/Release 待打）** |
 | 接口版本（兼容轴） | **v0.1 · 原型期**（`runtime.__version__`）—— 两轴**有意不对齐** |
 | 当前支持实例 | **5 家**：昇腾 910C · 昆仑芯 P800 · 寒武纪 MLU590 · 平头哥 PPU · **壁仞 BR_0**（`main`，未发布） |
 | 状态看板（正文与证据） | 协作仓 `dev/device-context/README.md` · `STATUS.md` |
 
-> ⚠️ **`main` 领先于已发布版本（2026-12-16）**：`main` 现含 ① 第 5 家后端 **壁仞 BR_0**（`biren`，`torch_br` + supa，路线 A 厂商官方插件；离线契约自检 **83/0/1**）；② 联合冻结接口的句柄扩展键 **`HANDLE_EXT_KEYS = ("usage_label", "owning_stream")`**（**不并入** `MEMORY_HANDLE_KEYS`）：`allocate(size_bytes, ordinal=0, *, usage_label=0, owning_stream=0)` 扩签名 + 类型/值域校验（`usage_label∈[0,127]`、`owning_stream∈{-1}∪[0,+∞)`），统一层**纯透传不解释语义**；③ 注册表接入 `biren`。**最新发布仍为 `runtime-v0.4.0`（4 家）** ⇒ `pip install` 目前装到的还是 v0.4.0；待发 **v0.5.0**（含「消除协作仓双份副本 / README 只推 pip」这一收口项）。
+> ⚠️ **`main` 领先于已发布版本（2026-12-18 更新）**：`main` 现含 ① 第 5 家后端 **壁仞 BR_0**（`biren`，`torch_br` + supa，路线 A 厂商官方插件；离线契约自检 **83/0/1**）；② 联合冻结接口的句柄扩展键 **`HANDLE_EXT_KEYS = ("usage_label", "owning_stream")`**（**不并入** `MEMORY_HANDLE_KEYS`）：`allocate(size_bytes, ordinal=0, *, usage_label=0, owning_stream=0)` 扩签名 + 类型/值域校验（`usage_label∈[0,127]`、`owning_stream∈{-1}∪[0,+∞)`），统一层**纯透传不解释语义**；③ 注册表接入 `biren`；④ 寒武纪 MLU590 真机复测后声明 `memory_alloc` / `memory_alloc_stat` / `record_stream` 三键（`context_lifecycle` / `context_query` 确认不具备）。**版本号已于 2026-12-18 从 `0.4.0` 推进为 `0.5.0`**（避免与已发布的 v0.4.0 同名混淆；`tag`/`Release` 待打）；`pip install` 目前装到的仍是 **v0.4.0**（4 家）；v0.5.0 另含「消除协作仓双份副本 / README 只推 pip」这一收口项。
 
 ---
 
@@ -90,7 +90,7 @@ if rng and rng[0] != rng[1]:
 runtime/
   __init__.py        统一面（46 个出口）· 双版本号
   api/               errors / stream / memory / context 等纯接口层
-  backends/          ascend · kunlun · cambricon · ppu（每家一个目录；都用厂商官方 torch 插件）
+  backends/          ascend · kunlun · cambricon · ppu · biren（每家一个目录；都用厂商官方 torch 插件）
   conformance/       conformance 用例与 runner（契约不变式 I1–I4 也在这里）
   proto/             两条腿（训练/推理）与模型路径解析（两腿共用同一实现）
   demos/             最小可跑示例

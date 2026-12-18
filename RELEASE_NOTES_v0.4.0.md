@@ -140,7 +140,17 @@ def create_event(enable_timing: bool = False) -> Event: ...
 | 文件 | 说明 |
 |---|---|
 | `flagos_device_context-0.4.0-py3-none-any.whl` | 可 `pip install` 的 wheel（纯 Python，无编译扩展） |
-| `flagos-device-context-0.4.0.tar.gz` | 源码包（与 wheel 同源，便于离线审阅） |
+| `flagos_device_context-0.4.0.tar.gz` | 源码包（与 wheel 同源，便于离线审阅） |
+
+### 6.1 SHA-256（校验锚，2026-12-18 补齐）
+
+```text
+e4db9702338887104b9876b727b024ec6c47cbbed81de2e67f55461af82a60b9  flagos_device_context-0.4.0-py3-none-any.whl
+a60cf11b8661518267c7d5639a14e4fae3287e45bcd6a1095289c3d9a70bbf93  flagos_device_context-0.4.0.tar.gz
+```
+
+- 复算方式：`shasum -a 256 <文件>`；2026-12-18 由总组下载重算、我方独立下载复算，两处一致。
+- 勘误（2026-12-18）：上一版发布页把源码包名写成连字符 `flagos-device-context-0.4.0.tar.gz`（照页面名下载会 404）；实际 GitHub 资产为下划线 `flagos_device_context-0.4.0.tar.gz`，已更正，本表与页面一致。
 
 ## 7. 版本载体说明
 

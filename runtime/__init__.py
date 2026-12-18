@@ -83,7 +83,7 @@ __all__ = [
 #   `__component_version__`= **组件版本**（发布轴，与 GitHub Release / wheel 版本一致）。
 #   ⇒ 下游判"能不能直接用我这版接口"看前者；判"我装的是哪次发布"看后者。
 __version__ = "0.1.0"
-__component_version__ = "0.4.0"
+__component_version__ = "0.5.0"
 
 
 # ─────────────── 转发：全部调用当前后端 ───────────────
