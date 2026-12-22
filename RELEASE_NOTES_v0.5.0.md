@@ -134,7 +134,7 @@ ef24fd3558bef42a9d1ffd867d28d62d6d557e5193acbd0b8d977e482105a835  flagos_device_
 490cc70dc2b7e4d6a7ddc280f8e24dddba31cb96c5eb328f748c588667447be9  flagos_device_context-0.5.0.tar.gz
 ```
 
-- 复算方式：`shasum -a 256 <文件>`；制作者本地构建后复算，发布后再从 Release 下载独立复算核对一致。
+- 复算方式：`shasum -a 256 <文件>`；2026-12-22 发布后核对：GitHub 附件 `digest`（服务端 SHA-256）与本地两值逐字一致；wheel 经 Release URL `pip download` 复算一致并可安装（0.5.0 / 47 出口）；sdist 的 Release URL 直连因本机代理 502 / release-assets 出口超时未下载（资产大小 186069 B 与本地一致）。
 
 ## 7. 版本载体说明
 
