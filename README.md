@@ -6,12 +6,12 @@
 | 项 | 值 |
 |---|---|
 | 分包名 / 导入名 | `flagos-device-context` / **`runtime`**（导入路径与既有用法一致，搬迁不改） |
-| 组件版本（发布轴） | 最新发布 **v0.4.0**（`runtime-v0.4.0`）；`main` 版本号已推进为 **v0.5.0（待发布，tag/Release 待打）** |
+| 组件版本（发布轴） | 最新发布 **v0.5.0**（`runtime-v0.5.0`，2026-12-22） |
 | 接口版本（兼容轴） | **v0.1 · 原型期**（`runtime.__version__`）—— 两轴**有意不对齐** |
-| 当前支持实例 | **5 家**：昇腾 910C · 昆仑芯 P800 · 寒武纪 MLU590 · 平头哥 PPU · **壁仞 BR_0**（`main`，未发布） |
+| 当前支持实例 | **5 家**：昇腾 910C · 昆仑芯 P800 · 寒武纪 MLU590 · 平头哥 PPU · **壁仞 BR_0**（`biren`：离线 83/0/1 + 真机 conformance 13+6；训推两腿/服务化/审计未做，真机接入已挂起） |
 | 状态看板（正文与证据） | 协作仓 `dev/device-context/README.md` · `STATUS.md` |
 
-> ⚠️ **`main` 领先于已发布版本（2026-12-22 更新）**：`main` 现含 ① 第 5 家后端 **壁仞 BR_0**（`biren`，`torch_br` + supa，路线 A 厂商官方插件；离线契约自检 **83/0/1**）；② 联合冻结接口的句柄扩展键 **`HANDLE_EXT_KEYS = ("usage_label", "owning_stream")`**（**不并入** `MEMORY_HANDLE_KEYS`）：`allocate(size_bytes, ordinal=0, *, usage_label=0, owning_stream=0)` 扩签名 + 类型/值域校验（`usage_label∈[0,127]`、`owning_stream∈{-1}∪[0,+∞)`），统一层**纯透传不解释语义**；③ 注册表接入 `biren`；④ 寒武纪 MLU590 真机复测后声明 `memory_alloc` / `memory_alloc_stat` / `record_stream` 三键（`context_lifecycle` / `context_query` 确认不具备）；⑤ **安装版冒烟入口 `sys.path` 前插修复（2026-12-22，平头哥推理验收反馈）**：`runtime/smoke_runtime.py` 删掉 `sys.path.insert(0, parents[1])`（安装目录被顶到最前后，同目录旧版第三方 `dataclasses 0.6` 会遮蔽标准库，冒烟在进入用例前报 `typing._ClassVar`）⇒ 安装态改**包内相对导入**（不碰 `sys.path`），源码树脚本态仅 `append` 父目录 + `__package__="runtime"`；另 6 个入口（`conformance/runner.py` · `demos/demo_unified.py` · `proto/proto_*.py` ×4）的包根 `insert(0)` 同步改 `append`；源码调用兼容（脚本 / `-m` 两仓 4 种调用均 28 通过 / 0 失败）。**版本号已于 2026-12-18 从 `0.4.0` 推进为 `0.5.0`**（避免与已发布的 v0.4.0 同名混淆；`tag`/`Release` 待打）；`pip install` 目前装到的仍是 **v0.4.0**（4 家，**仍含上述入口旧逻辑**）；v0.5.0 另含「消除协作仓双份副本 / README 只推 pip」这一收口项。
+> 📦 **v0.5.0 增量（2026-12-22 发布，相对 v0.4.0；完整说明见 [`RELEASE_NOTES_v0.5.0.md`](RELEASE_NOTES_v0.5.0.md)）**：① 第 5 家后端 **壁仞 BR_0**（`biren`，`torch_br` + supa，路线 A 官方插件；离线契约自检 **83/0/1**，真机 smoke 46/0、conformance 13+6、多流探针 8/8、集合通信后端名 `sccl`；训推两腿/服务化/错误闭环/审计未做，2026-12-21 起按用户口径挂起、不再排期）；② 句柄扩展键 **`HANDLE_EXT_KEYS = ("usage_label", "owning_stream")`**（**不并入** `MEMORY_HANDLE_KEYS`）：`allocate(size_bytes, ordinal=0, *, usage_label=0, owning_stream=0)` 扩签名 + 类型/值域校验（`usage_label∈[0,127]`、`owning_stream∈{-1}∪[0,+∞)`），统一层**纯透传不解释语义**；③ 注册表接入 `biren`；④ 寒武纪 MLU590 真机复测后声明 `memory_alloc` / `memory_alloc_stat` / `record_stream` 三键（`context_lifecycle` / `context_query` 确认不具备）；⑤ **安装版冒烟入口 `sys.path` 前插修复（2026-12-22，平头哥推理验收反馈）**：`runtime/smoke_runtime.py` 删掉 `sys.path.insert(0, parents[1])`（安装目录被顶到最前后，同目录旧版 `dataclasses 0.6` 遮蔽标准库，冒烟在进入用例前报 `typing._ClassVar`）⇒ 安装态改**包内相对导入**（不碰 `sys.path`），源码树脚本态仅 `append` 父目录 + `__package__="runtime"`；另 6 个入口（`conformance/runner.py` · `demos/demo_unified.py` · `proto/proto_*.py` ×4）的包根 `insert(0)` 同步改 `append`；源码调用兼容（脚本 / `-m` 两仓 4 种调用均 28 通过 / 0 失败）。`pip install` 现装到的即 v0.5.0；**v0.4.0 wheel 仍含旧入口逻辑**（旧版仍可按原 Release URL 安装）。⚠️ 仓库收口（Phase 2：删协作仓 `prototype/runtime/` 副本、README 只推 pip）**未随本版执行**（待 910C 实例复测 T2/T3/T6 后），协作仓副本暂留 —— 在此之前改 runtime 包仍须两处同步提交。
 
 ---
 
@@ -32,8 +32,8 @@
 ### 2.1 从 Release 装 wheel（推荐）
 
 ```bash
-# 取最新发布页里的 wheel 名（形如 flagos_device_context-0.4.0-py3-none-any.whl）
-pip install https://github.com/FlagRT/flagos-device-context/releases/download/runtime-v0.4.0/flagos_device_context-0.4.0-py3-none-any.whl
+# 取最新发布页里的 wheel 名（形如 flagos_device_context-0.5.0-py3-none-any.whl）
+pip install https://github.com/FlagRT/flagos-device-context/releases/download/runtime-v0.5.0/flagos_device_context-0.5.0-py3-none-any.whl
 ```
 
 只装核心包时**不需要 torch**（`import runtime` 纯标准库）；要跑设备侧动作再装：
@@ -50,10 +50,11 @@ cd flagos-device-context
 pip install -e .
 ```
 
-### 2.3 过渡期兼容：`sys.path` 老用法仍可用
+### 2.3 过渡期兼容：`sys.path` 老用法仍可用（待收口）
 
 v0.4.0 之前大家的用法是「clone 协作仓 → `sys.path` 指到 `dev/device-context/prototype/`」。
-该形态在 v0.4.0 期间**继续可用**（协作仓里保留同一份包内容），**v0.5.0 起 README 只推 pip**。
+该形态在 v0.5.0 **仍可用**（协作仓里保留同一份包内容）；**v0.5.0 起 README 只推 pip**，
+协作仓副本的删除（Phase 2 收口）待 910C 实例复测（T2/T3/T6）后执行；在此之前改 runtime 包须两仓同步提交。
 
 ---
 
@@ -62,7 +63,7 @@ v0.4.0 之前大家的用法是「clone 协作仓 → `sys.path` 指到 `dev/dev
 ```python
 import runtime
 
-runtime.use("ascend")            # 或 "kunlun" / "cambricon" / "ppu"
+runtime.use("ascend")            # 或 "kunlun" / "cambricon" / "ppu" / "biren"
 runtime.set_device(0)
 
 s = runtime.create_stream()                    # 统一 Stream
@@ -74,7 +75,7 @@ r = runtime.recover_device(0, mode="real")                 # 恢复设备，返�
 print(r["recovered"], r["detail"])
 ```
 
-四家的**能力差异**建议这样消费（不要假设一致）：
+五家的**能力差异**建议这样消费（不要假设一致）：
 
 ```python
 rng = runtime.stream_priority_range()      # None = 该后端不声明；[n, n] = 声明但单档（无区分）
@@ -88,7 +89,7 @@ if rng and rng[0] != rng[1]:
 
 ```
 runtime/
-  __init__.py        统一面（46 个出口）· 双版本号
+  __init__.py        统一面（47 个出口）· 双版本号
   api/               errors / stream / memory / context 等纯接口层
   backends/          ascend · kunlun · cambricon · ppu · biren（每家一个目录；都用厂商官方 torch 插件）
   conformance/       conformance 用例与 runner（契约不变式 I1–I4 也在这里）

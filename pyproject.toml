@@ -9,7 +9,7 @@ description = "FlagOS 设备上下文与多流 Stream 统一运行时原型（�
 readme = "README.md"
 requires-python = ">=3.8"
 authors = [{ name = "Kistich (hliu553)" }]
-keywords = ["flagos", "device-context", "stream", "multi-stream", "portability", "ascend", "kunlun", "cambricon", "ppu"]
+keywords = ["flagos", "device-context", "stream", "multi-stream", "portability", "ascend", "kunlun", "cambricon", "ppu", "biren"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Operating System :: POSIX :: Linux",
