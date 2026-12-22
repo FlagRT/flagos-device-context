@@ -20,6 +20,7 @@
 
 import argparse
 import importlib
+import importlib.util
 import json
 import os
 import signal
@@ -32,7 +33,12 @@ _HERE = os.path.dirname(os.path.abspath(__file__))          # runtime/conformanc
 _RUNTIME_DIR = os.path.dirname(_HERE)                        # runtime
 _PKG_DIR = os.path.dirname(_RUNTIME_DIR)                     # device-context
 sys.path.insert(0, _HERE)
-sys.path.insert(0, _PKG_DIR)
+# 【装成包时不改写搜索路径】`runtime` 已在搜索路径上即说明本包是装好的，
+# 此时安装根就是 site-packages；把它插到搜索路径最前会让 site-packages 里的
+# 同名模块抢在标准库之前被加载。直接跑源码时 `runtime` 还导不进来，照原样
+# 把源码树根加入搜索路径，行为与改前逐字一致。
+if importlib.util.find_spec("runtime") is None:
+    sys.path.insert(0, _PKG_DIR)
 # 共享资产目录（errors / device_state / recovery 等），避免用例导入依赖后端加载顺序
 _ASSETS_DIR = _HERE  # 资产已随 prototype 自包含（errors/recovery/device_state/npu_events）
 if os.path.isdir(_ASSETS_DIR):

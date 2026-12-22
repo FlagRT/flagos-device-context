@@ -16,10 +16,16 @@
     python3 smoke_runtime.py --backend kunlun    # 指定后端
 """
 
+import importlib.util
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# 【装成包时不改写搜索路径】`runtime` 已在搜索路径上即说明本包是装好的，
+# 此时安装根就是 site-packages；把它插到搜索路径最前会让 site-packages 里的
+# 同名模块抢在标准库之前被加载。直接跑源码时 `runtime` 还导不进来，照原样
+# 把源码树根加入搜索路径，行为与改前逐字一致。
+if importlib.util.find_spec("runtime") is None:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import runtime
 from runtime.api.errors import ErrorCategory, FlagosError

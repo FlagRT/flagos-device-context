@@ -14,6 +14,7 @@
   6. 错误注入（超长输入）→ 服务拒绝且可恢复，业务继续
 """
 import argparse
+import importlib.util
 import json
 import math
 import os
@@ -27,7 +28,12 @@ _RUNTIME_DIR = os.path.dirname(_HERE)                        # prototype/runtime
 _PKG_DIR = os.path.dirname(_RUNTIME_DIR)                     # prototype
 sys.path.insert(0, _HERE)
 sys.path.insert(0, _RUNTIME_DIR)
-sys.path.insert(0, _PKG_DIR)
+# 【装成包时不改写搜索路径】`runtime` 已在搜索路径上即说明本包是装好的，
+# 此时安装根就是 site-packages；把它插到搜索路径最前会让 site-packages 里的
+# 同名模块抢在标准库之前被加载。直接跑源码时 `runtime` 还导不进来，照原样
+# 把源码树根加入搜索路径，行为与改前逐字一致。
+if importlib.util.find_spec("runtime") is None:
+    sys.path.insert(0, _PKG_DIR)
 
 import runtime  # noqa: E402
 

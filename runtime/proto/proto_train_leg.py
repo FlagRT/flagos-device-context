@@ -65,6 +65,7 @@
 """
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import sys
@@ -145,7 +146,12 @@ from model_path import pick_model, require_model          # noqa: E402
 MODEL_RAW, MODEL_SOURCE = pick_model()
 MODEL = require_model(MODEL_RAW, MODEL_SOURCE)            # 取不到 ⇒ 打印指引并 exit 4
 
-sys.path.insert(0, ROOT)
+# 【装成包时不改写搜索路径】`runtime` 已在搜索路径上即说明本包是装好的，
+# 此时安装根就是 site-packages；把它插到搜索路径最前会让 site-packages 里的
+# 同名模块抢在标准库之前被加载。直接跑源码时 `runtime` 还导不进来，照原样
+# 把源码树根加入搜索路径，行为与改前逐字一致。
+if importlib.util.find_spec("runtime") is None:
+    sys.path.insert(0, ROOT)
 
 import torch  # noqa: E402
 import torch.distributed as dist  # noqa: E402
